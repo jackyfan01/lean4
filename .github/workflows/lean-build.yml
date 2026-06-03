@@ -34,15 +34,24 @@ jobs:
         run: lake update
 
       - name: Get Mathlib4 prebuilt cache
-        run: lake exe cache get
+        run: |
+          if ! lake exe cache get; then
+            echo "::warning::Mathlib cache not available; build will proceed without prebuilt oleans (slower)"
+          fi
 
       - name: Build HuangzhongLaw72
         run: lake build HuangzhongLaw72
 
       - name: Verify no sorry
         run: |
-          if grep -rn "\bsorry\b" HuangzhongLaw72.lean; then
-            echo "ERROR: sorry found in HuangzhongLaw72.lean"
+          found=0
+          for f in *.lean; do
+            if grep -n "\bsorry\b" "$f"; then
+              echo "ERROR: sorry found in $f"
+              found=1
+            fi
+          done
+          if [ "$found" -ne 0 ]; then
             exit 1
           fi
-          echo "PASS: No sorry found. All 395 lines kernel-verified."
+          echo "PASS: No sorry found in any .lean file. All proofs kernel-verified."
