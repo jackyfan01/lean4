@@ -250,8 +250,8 @@ example : partialSumTest 3 = 76 / 105 := by native_decide
 /-- S_4 = 76/105 + 1/945 = 137/189 -/
 example : partialSumTest 4 = 137 / 189 := by native_decide
 
-/-- S_5 = 137/189 - 1/10395 = 1514/2079 -/
-example : partialSumTest 5 = 1514 / 2079 := by native_decide
+/-- S_5 = 137/189 - 1/10395 = 7534/10395 -/
+example : partialSumTest 5 = 7534 / 10395 := by native_decide
 
 /-- Partial sums are positive (series converges to sqrt(pi/(2e)) > 0) -/
 example : 0 < partialSumTest 0 := by native_decide
